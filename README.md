@@ -20,11 +20,25 @@ The app is written to `dist/BoilerDepo.app`. Run the tests with `swift test`.
 - If a game contains several apps, the one Steam would launch is used. To change it, right-click it and use **App to Launch** to choose another one.
 - Press Command-R to reload after installing or removing games.
 
+## Keyboard and gamepad
+
+| Action | Keyboard | Gamepad (Xbox names) |
+| --- | --- | --- |
+| Move the selection | Arrow keys | D-pad or left stick |
+| Launch | Return | A |
+| Open the action panel | Space | X |
+| Close the panel | Esc | B |
+| Toggle **Apple Silicon Only** | Command-Shift-A | Y |
+| Search | Command-F, then Return to go back to the games | - |
+| Reload | Command-R | In the action panel |
+
+The action panel can also choose which app to launch and show the game in Finder. When a gamepad is connected, the bottom bar shows its buttons. Gamepad input is ignored while another app, such as a game, is in front.
+
 ## Tags and warnings
 
 Tags show which architectures the game's executable supports: **Apple Silicon**, **Intel**, or both.
 
-Warnings point out problems. Hover over a game for details.
+Warnings point out problems. Select a game or hover over it for details.
 
 | Warning | Meaning | Can be launched |
 | --- | --- | --- |
