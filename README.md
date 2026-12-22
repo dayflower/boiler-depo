@@ -21,6 +21,10 @@ The app is written to `dist/BoilerDepo.app`. Run the tests with `swift test`.
 
 Run `make check` to lint the code with swift-format, which is included in Xcode, and `make format` to format it in place.
 
+## Release
+
+Run `./scripts/bump-version.sh patch` (or `minor`, `major`, or an explicit `X.Y.Z`) on `main` to open a version bump pull request. Merging it builds, signs and notarizes the app, publishes a GitHub Release, and updates the Homebrew tap.
+
 ## Usage
 
 - Click a game to launch it.

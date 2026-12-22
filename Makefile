@@ -1,6 +1,18 @@
 SWIFT_SOURCES := Package.swift Sources Tests
 
-.PHONY: check format
+.PHONY: build test app notarize check format
+
+build:
+	swift build -c release
+
+test:
+	swift test
+
+app:
+	./scripts/build-app.sh
+
+notarize: app
+	./scripts/notarize-app.sh
 
 check:
 	swift format lint --strict --parallel --recursive $(SWIFT_SOURCES)
