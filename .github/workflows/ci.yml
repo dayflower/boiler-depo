@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # After changing any `uses:`, run `gh actions-lock` to update actions.lock.
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1
+
+  check:
+    # Compiling the Icon Composer document needs Xcode 26, the default here.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # swift-format ships with Xcode, so no extra install is needed.
+      - name: Lint
+        run: make check
+
+      - name: Test
+        run: make test
+
+      # Builds the whole bundle so icon and Info.plist problems surface before a
+      # release. Signed ad hoc, because no secrets are used here.
+      - name: Build app bundle
+        run: make app
