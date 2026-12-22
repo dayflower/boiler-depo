@@ -2,6 +2,10 @@
 
 A macOS launcher that lists the games installed by Steam, filters them to those that run natively on Apple Silicon, and starts them directly without going through the Steam app. Rosetta is not required.
 
+## Motivation
+
+I want to play Steam games on an Apple Silicon Mac without installing Rosetta. The Steam app itself can be installed without it, using a tool such as [steam-arm64-mac](https://github.com/i1rr/steam-arm64-mac), but launching games from it can still fail, even for games that support Apple Silicon. BoilerDepo finds those games and launches them directly.
+
 ## Build
 
 Requires Xcode with Swift 6 and macOS 14 or later.
