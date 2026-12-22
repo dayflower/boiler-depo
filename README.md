@@ -1,0 +1,44 @@
+# BoilerDepo
+
+A macOS launcher that lists the games installed by Steam, filters them to those that run natively on Apple Silicon, and starts them directly without going through the Steam app. Rosetta is not required.
+
+## Build
+
+Requires Xcode with Swift 6 and macOS 14 or later.
+
+```bash
+./scripts/build-app.sh
+```
+
+The app is written to `dist/BoilerDepo.app`. Run the tests with `swift test`.
+
+## Usage
+
+- Click a game to launch it.
+- Turn off **Apple Silicon Only** to see every installed game.
+- Game names are shown in your macOS language when Steam has a translation. Search matches the English name too.
+- If a game contains several apps, the one Steam would launch is used. To change it, right-click it and use **App to Launch** to choose another one.
+- Press Command-R to reload after installing or removing games.
+
+## Tags and warnings
+
+Tags show which architectures the game's executable supports: **Apple Silicon**, **Intel**, or both.
+
+Warnings point out problems. Hover over a game for details.
+
+| Warning | Meaning | Can be launched |
+| --- | --- | --- |
+| Script or unknown format | The executable is not a Mach-O file, so its architectures are unknown. | Yes |
+| Intel-only libraries | The executable supports Apple Silicon, but some bundled libraries do not. | Yes |
+| No app found | The install folder contains no `.app`. | No |
+| Damaged app | `Info.plist` or the executable is missing. | No |
+| Not fully installed | Steam has not finished installing the game. | No |
+
+## Limitations
+
+- Translated names and the default app come from Steam's undocumented `appcache/appinfo` files. If they cannot be read, the English name and a guess based on app names are used.
+- Installing and updating games is left to Steam.
+- Achievements, online features and some games need the Steam client to be running and signed in.
+- Steam Cloud saves may not sync, because Steam does not manage the launch.
+- Games whose DRM requires launching from Steam are not supported.
+- This launcher is a stopgap. Once the official Steam app fully supports Apple Silicon, it will no longer be needed.
