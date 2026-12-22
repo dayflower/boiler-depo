@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  
+  <g id="steam" fill="#CBD5E1">
+    <rect x="612" y="200" width="160" height="52" rx="26" />
+    <circle cx="654" cy="288" r="22" />
+  </g>
+
+  
+  <g id="boiler-silhouette" fill="#1E293B">
+    <rect x="612" y="328" width="84" height="120" rx="20" />
+    <rect x="212" y="424" width="600" height="400" rx="140" />
+  </g>
+
+  
+  <g id="hatch">
+    <circle cx="512" cy="624" r="136" fill="#F97316" />
+  </g>
+
+  
+  <g id="play-symbol">
+    <path d="M 472 572 C 472 560 485 553 495 559 L 570 605 C 583 613 583 635 570 643 L 495 689 C 485 695 472 688 472 676 Z" fill="#FFFFFF" />
+  </g>
+</svg>

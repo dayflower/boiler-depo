@@ -8,7 +8,7 @@ I want to play Steam games on an Apple Silicon Mac without installing Rosetta. T
 
 ## Build
 
-Requires Xcode with Swift 6 and macOS 14 or later.
+Requires Xcode 26 or later. The app runs on macOS 14 or later.
 
 ```bash
 ./scripts/build-app.sh
