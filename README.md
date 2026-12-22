@@ -63,3 +63,7 @@ Warnings point out problems. Select a game or hover over it for details.
 - Steam Cloud saves may not sync, because Steam does not manage the launch.
 - Games whose DRM requires launching from Steam are not supported.
 - This launcher is a stopgap. Once the official Steam app fully supports Apple Silicon, it will no longer be needed.
+
+## License
+
+[MIT](LICENSE)
