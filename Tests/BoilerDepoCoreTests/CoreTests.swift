@@ -6,7 +6,8 @@ import Testing
 @Suite struct VDFTests {
     @Test func parsesNestedObjectsEscapesAndComments() throws {
         let node = try VDFParser.parse(
-            "// comment\r\n\"Root\"\r\n{\r\n\t\"Name\"\t\"A \\\"B\\\" \\\\ C\"\r\n\tplain 42\r\n}\r\n")
+            "// comment\r\n\"Root\"\r\n{\r\n\t\"Name\"\t\"A \\\"B\\\" \\\\ C\"\r\n\tplain 42\r\n}\r\n"
+        )
         #expect(node["root"]?["name"]?.stringValue == #"A "B" \ C"#)
         #expect(node["root"]?["plain"]?.stringValue == "42")
     }
@@ -125,7 +126,9 @@ import Testing
         try write(Data("\"AppState\" {".utf8), to: "Steam/steamapps/appmanifest_9.acf")
         let other = temporary.appendingPathComponent("Other").path
         try write(
-            Data(#""libraryfolders" { "0" { "path" "\#(root.path)" } "1" { "path" "\#(other)" } }"#.utf8),
+            Data(
+                #""libraryfolders" { "0" { "path" "\#(root.path)" } "1" { "path" "\#(other)" } }"#
+                    .utf8),
             to: "Steam/steamapps/libraryfolders.vdf")
 
         let games = try scan()

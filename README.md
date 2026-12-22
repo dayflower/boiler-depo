@@ -19,6 +19,8 @@ Requires Xcode 26 or later. The app runs on macOS 14 or later.
 
 The app is written to `dist/BoilerDepo.app`. Run the tests with `swift test`.
 
+Run `make check` to lint the code with swift-format, which is included in Xcode, and `make format` to format it in place.
+
 ## Usage
 
 - Click a game to launch it.

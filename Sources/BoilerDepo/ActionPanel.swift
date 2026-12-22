@@ -34,7 +34,8 @@ struct ActionPanel: View {
                 ScrollViewReader { proxy in
                     ScrollView {
                         VStack(spacing: 2) {
-                            ForEach(Array(actions.enumerated()), id: \.element.id) { index, action in
+                            ForEach(Array(actions.enumerated()), id: \.element.id) {
+                                index, action in
                                 row(action, isSelected: index == selection)
                             }
                         }

@@ -87,11 +87,12 @@ public struct SteamLibrary: Sendable {
         let main = root.appendingPathComponent("steamapps")
         let index = try? VDFParser.parse(
             contentsOf: main.appendingPathComponent("libraryfolders.vdf"))
-        let paths = index?["libraryfolders"]?.entries.compactMap { entry -> String? in
-            guard Int(entry.key) != nil else { return nil }
-            // Older clients store the path directly as the value.
-            return entry.value["path"]?.stringValue ?? entry.value.stringValue
-        } ?? []
+        let paths =
+            index?["libraryfolders"]?.entries.compactMap { entry -> String? in
+                guard Int(entry.key) != nil else { return nil }
+                // Older clients store the path directly as the value.
+                return entry.value["path"]?.stringValue ?? entry.value.stringValue
+            } ?? []
 
         var seen: Set<String> = []
         return ([main] + paths.map { URL(fileURLWithPath: $0).appendingPathComponent("steamapps") })

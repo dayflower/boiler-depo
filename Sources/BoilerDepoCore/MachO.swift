@@ -2,6 +2,7 @@ import Foundation
 
 public enum CPUArchitecture: Hashable, Sendable {
     case arm64
+    // swift-format-ignore: AlwaysUseLowerCamelCase
     case x86_64
     case i386
     case other(UInt32)
