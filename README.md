@@ -1,6 +1,9 @@
 # BoilerDepo
 
-A macOS launcher that lists the games installed by Steam, filters them to those that run natively on Apple Silicon, and starts them directly without going through the Steam app. Rosetta is not required.
+An unofficial macOS launcher that lists the games installed by Steam, filters them to those that run natively on Apple Silicon, and starts them directly without going through the Steam app. Rosetta is not required.
+
+> [!NOTE]
+> BoilerDepo is an unofficial, personal project. It is not affiliated with, endorsed by, or sponsored by Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.
 
 ## Motivation
 
